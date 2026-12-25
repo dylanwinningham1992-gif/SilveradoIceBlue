@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Silverado Ice Blue</title>
+<style>
+:root{--cyan:#00dfff;--cyan2:#63edff;--line:rgba(0,220,255,.8);--panel:rgba(1,9,15,.88);--white:#eafaff}
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#02070b;color:var(--white);font-family:Arial, sans-serif}
+body{background:radial-gradient(ellipse at 50% 45%,#102533 0%,#02070b 65%)}
+#screen{width:100vw;height:100vh;min-height:360px;display:grid;grid-template-columns:7.5% 23% 38% 31%;grid-template-rows:7% 51% 31% 11%;gap:7px;padding:7px;position:relative}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 9px #00cfff55,inset 0 0 12px #00bfff12;overflow:hidden}
+.sidebar{grid-column:1;grid-row:1/5;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:6px 2px}
+.sidebtn,.dockbtn{color:var(--white);text-align:center;font-size:clamp(9px,1.5vw,15px);letter-spacing:1px}
+.ico{display:block;color:var(--cyan2);font-size:clamp(20px,3.2vw,37px);text-shadow:0 0 10px var(--cyan);margin-bottom:4px}
+.top{grid-column:2/5;grid-row:1;display:flex;align-items:center;justify-content:center;position:relative}
+.brand{font-size:clamp(18px,3vw,36px);font-weight:800;letter-spacing:.28em;color:#e9b94e;text-shadow:0 0 8px #b67a22}
+.brand small{font-size:.55em;letter-spacing:.35em;color:#dceaf1;margin-left:12px}
+.status{position:absolute;right:10px;color:var(--cyan);font-size:clamp(9px,1.2vw,14px)}
+.left{grid-column:2;grid-row:2/4;display:grid;grid-template-rows:35% 65%;gap:7px;min-height:0}
+.nav{padding:12px;position:relative;background:linear-gradient(140deg,#07131d,#02080d)}
+.kicker{font-size:clamp(10px,1.4vw,16px);letter-spacing:2px;color:var(--cyan);margin-bottom:7px}
+.navroute{color:var(--cyan2);font-size:clamp(10px,1.4vw,16px);line-height:1.55}
+.mapgrid{position:absolute;inset:42% 0 0;background:repeating-linear-gradient(155deg,transparent 0 22px,#0b3445 23px 24px),repeating-linear-gradient(25deg,transparent 0 34px,#092535 35px 36px);opacity:.55}
+.performance{padding:10px;display:flex;flex-direction:column;min-height:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1}
+.stat{border:1px solid #164454;border-radius:8px;text-align:center;padding:6px 2px;background:#02070b}
+.stat b{display:block;font-size:clamp(19px,3vw,34px);font-weight:400;color:#effaff}
+.stat span{font-size:clamp(8px,1.1vw,12px);color:#b8d5df;letter-spacing:1px}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:7px}
+.mini{text-align:center;border-top:1px solid #164454;padding-top:6px;font-size:clamp(8px,1vw,12px);color:#b9d5df}
+.mini strong{display:block;color:#fff;font-size:clamp(13px,1.8vw,21px);font-weight:400;margin-top:4px}
+.hero{grid-column:3;grid-row:2;position:relative;background:#07121a}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center 54%;filter:saturate(.78) contrast(1.05)}
+.hero:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#02070bcc)}
+.heroLabel{position:absolute;z-index:1;bottom:10px;left:14px;font-size:clamp(10px,1.3vw,16px);letter-spacing:2px;color:#c8f8ff;text-shadow:0 0 8px #00cfff}
+.youtube{grid-column:4;grid-row:2;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ytHead{font-size:clamp(14px,1.7vw,20px);font-weight:bold}.ytThumb{flex:1;min-height:0;border-radius:8px;background:linear-gradient(135deg,#0c3042,#03090e);display:grid;place-items:center;color:var(--cyan);font-size:clamp(30px,5vw,60px);border:1px solid #15516a}
+.ytText{font-size:clamp(10px,1.25vw,15px);line-height:1.5}
+.player{grid-column:3;grid-row:3;padding:12px;display:flex;align-items:center;gap:12px}
+.album{width:25%;height:80%;border:1px solid #326276;border-radius:8px;background:linear-gradient(145deg,#102b3b,#03090e);display:grid;place-items:center;color:#9bd9e9;text-align:center;font-size:clamp(9px,1.2vw,14px);letter-spacing:1px}
+.song{flex:1;min-width:0}.songname{font-size:clamp(13px,1.8vw,21px)}.artist{color:var(--cyan);font-size:clamp(11px,1.5vw,17px);margin-top:5px}
+.bars{height:35px;display:flex;align-items:end;gap:3px;margin-top:9px}.bars i{display:block;width:4px;background:var(--cyan);box-shadow:0 0 5px var(--cyan);height:var(--h)}
+.speed{grid-column:4;grid-row:3;display:grid;place-items:center;position:relative}
+.dial{width:min(90%,260px);aspect-ratio:1;border-radius:50%;border:3px solid #00cfff;box-shadow:0 0 15px #00cfff88,inset 0 0 20px #00cfff22;display:flex;align-items:center;justify-content:center;position:relative;background:repeating-conic-gradient(from -130deg,#00dfff 0deg 1deg,transparent 1deg 7deg)}
+.dial:before{content:"";position:absolute;inset:18%;border:1px solid #08718b;border-radius:50%;background:#02090f}
+.dialcenter{z-index:1;text-align:center;font-size:clamp(11px,1.6vw,19px);letter-spacing:2px}.dialcenter strong{display:block;font-size:clamp(24px,4vw,42px);font-weight:300;color:#fff}
+.dock{grid-column:2/5;grid-row:4;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dockbtn{border:1px solid var(--line);border-radius:10px;background:linear-gradient(#06131c,#02070b);display:flex;flex-direction:column;justify-content:center;align-items:center;cursor:pointer;text-shadow:0 0 7px #00cfff;box-shadow:0 0 8px #00cfff33}
+.dockbtn:active,.sidebtn:active{background:#073047}
+@media(max-aspect-ratio:1.45){#screen{grid-template-columns:8% 24% 36% 32%;gap:4px;padding:4px}.panel{border-radius:9px}}
+</style>
+</head>
+<body>
+<div id="screen">
+ <nav class="sidebar panel">
+  <div class="sidebtn" onclick="launch('settings')"><span class="ico">⌂</span>HOME</div>
+  <div class="sidebtn" onclick="launch('settings')"><span class="ico">▦</span>APPS</div>
+  <div class="sidebtn" onclick="launch('maps')"><span class="ico">➤</span>NAV</div>
+  <div class="sidebtn" onclick="launch('music')"><span class="ico">♫</span>MUSIC</div>
+  <div class="sidebtn" onclick="launch('bluetooth')"><span class="ico">ᛒ</span>BT</div>
+  <div class="sidebtn" onclick="launch('settings')"><span class="ico">⚙</span>SETTINGS</div>
+ </nav>
+ <header class="top"><div class="brand">SILVERADO <small>2005</small></div><div class="status">ᛒ　◉　▮▮▮　12:30 PM</div></header>
+ <section class="left">
+  <div class="nav panel"><div class="kicker">NAVIGATION</div><div class="navroute">Drive to<br>Your Destination　⌖</div><div class="mapgrid"></div></div>
+  <div class="performance panel"><div class="kicker">SILVERADO PERFORMANCE</div><div class="stats">
+   <div class="stat"><span>HORSEPOWER</span><b>408</b><span>HP</span></div>
+   <div class="stat"><span>TORQUE</span><b>455</b><span>LB-FT</span></div>
+  </div><div class="minis"><div class="mini">TRANS TEMP<strong>185°F</strong></div><div class="mini">COOLANT<strong>192°F</strong></div><div class="mini">AFR<strong>13.2</strong></div></div><div class="kicker" style="text-align:center;margin:10px 0 0">DEMO READOUTS</div></div>
+ </section>
+ <section class="hero panel"><img src="highway-truck.png" alt="Pickup on a wet night highway"><div class="heroLabel">2005 SILVERADO • NIGHT DRIVE</div></section>
+ <section class="youtube panel"><div class="ytHead">▶ YouTube</div><div class="ytThumb">▶</div><div class="ytText">YouTube<br><span style="color:#8fb5c3">Tap to open the app</span></div></section>
+ <section class="player panel"><div class="album">SILVERADO<br>DRIVE MIX</div><div class="song"><div class="songname">Ready for the Road</div><div class="artist">Music player</div><div class="bars"><i style="--h:12px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:28px"></i><i style="--h:16px"></i><i style="--h:33px"></i><i style="--h:23px"></i><i style="--h:11px"></i><i style="--h:29px"></i><i style="--h:18px"></i><i style="--h:35px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:9px"></i><i style="--h:30px"></i><i style="--h:20px"></i><i style="--h:13px"></i><i style="--h:27px"></i><i style="--h:17px"></i><i style="--h:32px"></i><i style="--h:12px"></i><i style="--h:23px"></i><i style="--h:16px"></i><i style="--h:29px"></i></div></div></section>
+ <section class="speed panel"><div class="dial"><div class="dialcenter">MPH<strong>0</strong><small>DEMO</small></div></div></section>
+ <footer class="dock">
+  <div class="dockbtn" onclick="launch('maps')"><span class="ico">➤</span>NAVIGATION</div>
+  <div class="dockbtn" onclick="launch('bluetooth')"><span class="ico">◉</span>RADIO</div>
+  <div class="dockbtn" onclick="launch('bluetooth')"><span class="ico">ᛒ</span>BLUETOOTH</div>
+  <div class="dockbtn" onclick="launch('music')"><span class="ico">♫</span>MUSIC</div>
+  <div class="dockbtn" onclick="launch('phone')"><span class="ico">☎</span>PHONE</div>
+  <div class="dockbtn" onclick="launch('settings')"><span class="ico">▦</span>APPS</div>
+  <div class="dockbtn" onclick="launch('settings')"><span class="ico">⚙</span>SETTINGS</div>
+ </footer>
+</div>
+<script>
+function launch(key){
+  if(window.Silverado && Silverado.launchApp){ Silverado.launchApp(key); }
+  else { alert("Preview mode: "+key+" button. Android app launching will work in the installed launcher."); }
+}
+</script>
+</body></html>
